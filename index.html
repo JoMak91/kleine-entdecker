@@ -192,6 +192,12 @@ input[type=range]{width:100%;accent-color:var(--abc);height:36px}
 .bub.popped{animation:popout .25s ease-out forwards;pointer-events:none}
 @keyframes popout{to{transform:var(--tf) scale(1.6);opacity:0}}
 .pcount{font-size:22px;font-weight:800;background:#fff;border-radius:30px;padding:6px 16px;box-shadow:var(--sh)}
+.tchip{display:flex;align-items:center;gap:8px;min-height:48px}
+.tchip i{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px rgba(45,42,74,.2)}
+.bub.nope{animation:nope .4s}
+@keyframes nope{0%,100%{filter:none}30%{filter:brightness(.6) saturate(.4)}60%{filter:brightness(1.1)}}
+#bubbles .pcount{white-space:nowrap;display:flex;align-items:center;gap:6px}
+@media(max-width:420px){#bubbles .pcount{font-size:17px;padding:6px 10px}#bubbles .tchip i{width:22px;height:22px}#bubbles .bar{gap:6px}#bubbles .stars{font-size:20px;padding:6px 12px}}
 .mbtn.trace{grid-column:1/-1;flex-direction:row;justify-content:center;gap:12px;background:var(--ani);box-shadow:0 8px 0 #13804a;padding:10px}
 .mbtn.trace span{font-size:clamp(40px,11vmin,56px)}
 @keyframes fade{from{opacity:0}}
@@ -266,6 +272,7 @@ input[type=range]{width:100%;accent-color:var(--abc);height:36px}
 <section id="bubbles" class="screen">
  <header class="bar">
   <button class="round" data-home aria-label="Zurück">🏠</button>
+  <button class="pcount tchip" id="bTarget" aria-label="Zielfarbe – tippen für alle Farben"></button>
   <div class="pcount">🫧 <span id="popN">0</span></div>
   <div class="stars">⭐ <span class="starN">0</span></div>
  </header>
@@ -857,17 +864,32 @@ $('#tNext').addEventListener('click',()=>moveTrace(1));
 $('#tAgain').addEventListener('click',()=>{sfx.tap();startTrace()});
 
 /* ---------- Blasen platzen ---------- */
-const bb={on:false,list:[],raf:0,last:0,spawnT:0,popped:0};
-const BCOL=['#FF7A2F','#3D7BFF','#21B36A','#FFC531','#FF4FA0','#8C5CFF','#14A9C4'];
-function openBubbles(){enterSub();theme('bub');show('bubbles');paintStars();bb.popped=0;$('#popN').textContent=0;$('#pond').innerHTML='';bb.list=[];bb.on=true;bb.last=performance.now();bb.spawnT=0;say('Bring die Blasen zum Platzen!');cancelAnimationFrame(bb.raf);bb.raf=requestAnimationFrame(bLoop)}
+/* Zielfarbe: Nur Blasen dieser Farbe dürfen platzen. Tipp auf das Farbschild schaltet auf „Alle Farben“ (für die Kleinsten). */
+const BCOL=[{n:'Rot',v:'#E8333A',adj:'roten'},{n:'Blau',v:'#2F6BFF',adj:'blauen'},{n:'Gelb',v:'#FFD21F',adj:'gelben'},{n:'Grün',v:'#2DBE5B',adj:'grünen'},
+ {n:'Orange',v:'#FF8A1F',adj:'orangen'},{n:'Lila',v:'#9B4DFF',adj:'lila'},{n:'Rosa',v:'#FF8FC8',adj:'rosa'}];
+const bb={on:false,list:[],raf:0,last:0,spawnT:0,popped:0,hits:0,target:0,free:store.get('bubFree',false),lastNo:0};
+const bColors=()=>settings.level===1?4:settings.level===2?5:7;
+function paintTarget(){
+ const c=BCOL[bb.target],t=$('#bTarget');
+ t.innerHTML=bb.free?'🌈 <b>Alle</b>':`<i style="background:${c.v}"></i><b>Nur ${c.n}</b>`;
+}
+function newTarget(first){
+ let n;do{n=rand(0,bColors()-1)}while(!first&&n===bb.target&&bColors()>1);bb.target=n;bb.hits=0;paintTarget();
+ if(!bb.free){anim($('#bTarget'),'jmp');say(first?'Platz nur die '+BCOL[n].adj+' Blasen!':'Jetzt nur die '+BCOL[n].adj+' Blasen!')}
+}
+function openBubbles(){enterSub();theme('bub');show('bubbles');paintStars();bb.popped=0;$('#popN').textContent=0;$('#pond').innerHTML='';bb.list=[];bb.on=true;bb.last=performance.now();bb.spawnT=0;
+ newTarget(true);if(bb.free)say('Bring die Blasen zum Platzen!');cancelAnimationFrame(bb.raf);bb.raf=requestAnimationFrame(bLoop)}
 function stopBubbles(){bb.on=false;cancelAnimationFrame(bb.raf)}
+$('#bTarget').addEventListener('click',()=>{bb.free=!bb.free;store.set('bubFree',bb.free);sfx.tap();paintTarget();
+ if(bb.free)say('Alle Blasen dürfen platzen!');else{say('Platz nur die '+BCOL[bb.target].adj+' Blasen!')}});
 function spawnBubble(){
  const pond=$('#pond'),W=pond.clientWidth,H=pond.clientHeight,size=Math.round(Math.min(W,H)*(.2+Math.random()*.14)),el=document.createElement('div');
- const hasAni=Math.random()<.35,a=hasAni?ANI[rand(0,17)]:null;
- el.className='bub';el.style.width=el.style.height=size+'px';el.style.fontSize=size+'px';el.style.setProperty('--bc',pick(BCOL));
+ const hasAni=Math.random()<.3,a=hasAni?ANI[rand(0,17)]:null;
+ let ci;if(!bb.free&&Math.random()<.45)ci=bb.target;else ci=rand(0,bColors()-1);
+ el.className='bub';el.style.width=el.style.height=size+'px';el.style.fontSize=size+'px';el.style.setProperty('--bc',BCOL[ci].v);
  if(a)el.innerHTML=`<span>${a.e}</span>`;
  pond.appendChild(el);
- const b={el,a,x:Math.random()*(W-size),y:H+size*.2,size,vy:(28+Math.random()*30)*(settings.level===1?1:settings.level===2?1.3:1.6),ph:Math.random()*6,sw:10+Math.random()*16};
+ const b={el,a,ci,x:Math.random()*(W-size),y:H+size*.2,size,vy:(28+Math.random()*30)*(settings.level===1?1:settings.level===2?1.3:1.6),ph:Math.random()*6,sw:10+Math.random()*16};
  bb.list.push(b);place(b);
 }
 function place(b){const tf=`translate(${(b.x+Math.sin(b.ph)*b.sw).toFixed(1)}px,${b.y.toFixed(1)}px)`;b.el.style.transform=tf;b.el.style.setProperty('--tf',tf)}
@@ -881,13 +903,23 @@ function bLoop(now){
 }
 $('#pond').addEventListener('pointerdown',e=>{
  const el=e.target.closest('.bub');if(!el||el.classList.contains('popped'))return;
- const b=bb.list.find(x=>x.el===el);if(!b)return;b.gone=true;bb.list=bb.list.filter(x=>x!==b);
+ const b=bb.list.find(x=>x.el===el);if(!b)return;
+ if(!bb.free&&b.ci!==bb.target){
+  anim(el,'nope');tone(300,.15,'sine',0,.1,240);buzz([40,40,40]);
+  const now=performance.now();if(now-bb.lastNo>2500){bb.lastNo=now;say('Das ist '+BCOL[b.ci].n.toLowerCase()+'. Nur die '+BCOL[bb.target].adj+'!')}
+  return}
+ b.gone=true;bb.list=bb.list.filter(x=>x!==b);
  el.classList.add('popped');setTimeout(()=>el.remove(),260);
  tone(500+Math.random()*500,.12,'sine',0,.25,1400+Math.random()*600);buzz(20);
  burst(e.clientX,e.clientY,16);
- bb.popped++;$('#popN').textContent=bb.popped;
+ bb.popped++;bb.hits++;$('#popN').textContent=bb.popped;
+ if(bb.free){
+  if(b.a)say(cap(b.a.a)+' '+b.a.n+'!');
+  if(bb.popped%15===0){stars++;store.set('stars',stars);paintStars(true);sfx.fanfare();rain();say('Toll! '+bb.popped+' Blasen! Ein Stern für dich!')}
+  return}
+ if(bb.hits>=10){stars++;store.set('stars',stars);paintStars(true);sfx.fanfare();rain();
+  say('Super! Ein Stern für dich!').then(ok=>{if(ok&&cur==='bubbles')newTarget(false)});bb.hits=0;return}
  if(b.a)say(cap(b.a.a)+' '+b.a.n+'!');
- if(bb.popped%15===0){stars++;store.set('stars',stars);paintStars(true);sfx.fanfare();rain();say('Toll! '+bb.popped+' Blasen! Ein Stern für dich!')}
 });
 
 /* ---------- Eltern-Bereich ---------- */
