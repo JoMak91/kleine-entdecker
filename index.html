@@ -283,6 +283,7 @@ input[type=range]{width:100%;accent-color:var(--abc);height:36px}
   <details class="sndbox">
    <summary>🐾 Echte Tiergeräusche (eigene Aufnahmen)</summary>
    <p class="note">Lade kostenlose Tiergeräusche aufs Handy (z. B. von pixabay.com → Soundeffekte) und wähle sie hier beim passenden Tier aus. Ohne eigene Datei spielt die App ihre eingebauten Geräusche.</p>
+   <p class="note">Echte Aufnahmen für Hund, Katze, Kuh, Schwein, Schaf, Hahn, Huhn, Frosch, Biene, Rabe und Spatz: ESC-50-Datensatz (K. J. Piczak, CC BY-NC 3.0) mit Aufnahmen von freesound.org: Tomlija, Kyster, felix.blume, reinsamba, jimblodget, dobroide, aguasonic, CGEffex, Benboncan, hanstimm.</p>
    <div id="sndList"></div>
    <input type="file" id="sndFile" accept="audio/*" hidden>
   </details>
@@ -495,12 +496,18 @@ function idbOpen(){return new Promise(r=>{try{const q=indexedDB.open('kleine-ent
 function idbTx(mode,fn){return new Promise(r=>{try{const tx=idb.transaction('snd',mode),st=tx.objectStore('snd');fn(st,r);tx.oncomplete=()=>r();tx.onerror=()=>r()}catch(e){r()}})}
 async function loadCustom(){await idbOpen();if(!idb)return;await idbTx('readonly',(st,r)=>{const q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(c){customSnd[c.key]=URL.createObjectURL(c.value);c.continue()}}})}
 async function setCustom(k,blob){if(customSnd[k])URL.revokeObjectURL(customSnd[k]);if(blob)customSnd[k]=URL.createObjectURL(blob);else delete customSnd[k];if(idb)await idbTx('readwrite',st=>blob?st.put(blob,k):st.delete(k))}
-function playFile(url){return new Promise(res=>{const au=new Audio(url);curAudio=au;let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(tm);try{au.pause()}catch(e){}res()};const tm=setTimeout(fin,5000);au.onended=fin;au.onerror=fin;au.play().catch(fin)})}
-function animalSound(a){
- if(!settings.sfx&&!settings.voice)return Promise.resolve();
- if(customSnd[a.n])return playFile(customSnd[a.n]);
- const c=actx();if(!c||!SYN[a.n])return say1(a.s,{pitch:a.p,rate:.85});
- const d=SYN[a.n](c.currentTime+.04,newBus(c,LV[a.n]||1));return wait(d*1000+150);
+function playFile(url){return new Promise(res=>{const au=new Audio(url);curAudio=au;let done=false,ok=false;const fin=()=>{if(done)return;done=true;clearTimeout(tm);try{au.pause()}catch(e){}res(ok)};const tm=setTimeout(()=>{ok=true;fin()},5000);au.onplaying=()=>{ok=true};au.onended=()=>{ok=true;fin()};au.onerror=fin;au.onpause=()=>{if(ok)fin()};au.play().catch(fin)})}
+/* Echte Aufnahmen, die in der App mitgeliefert werden (Ordner sounds/) */
+const REAL={Hund:'hund',Katze:'katze',Kuh:'kuh',Schwein:'schwein',Schaf:'schaf',Hahn:'hahn',Frosch:'frosch',Huhn:'huhn',Biene:'biene',Rabe:'rabe',Spatz:'spatz'};
+function synthSound(a){const c=actx();if(!c||!SYN[a.n])return say1(a.s,{pitch:a.p,rate:.85});const d=SYN[a.n](c.currentTime+.04,newBus(c,LV[a.n]||1));return wait(d*1000+150)}
+async function animalSound(a){
+ if(!settings.sfx&&!settings.voice)return;
+ const t=sayTok;
+ if(customSnd[a.n]&&await playFile(customSnd[a.n]))return;
+ if(t!==sayTok)return;
+ if(REAL[a.n]&&await playFile('sounds/'+REAL[a.n]+'.mp3'))return;
+ if(t!==sayTok)return;
+ return synthSound(a);
 }
 async function sayThenAnimal(text,a){const ok=await say(text);if(!ok)return false;const t=sayTok;await animalSound(a);return t===sayTok}
 loadCustom();
