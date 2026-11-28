@@ -1,6 +1,6 @@
 // Kleine Entdecker – Offline-Speicher
 // Bei jeder Änderung an der App die Versionsnummer erhöhen, damit Handys die neue Version laden.
-const CACHE = 'kleine-entdecker-v7';
+const CACHE = 'kleine-entdecker-v8';
 const FILES = [
   './',
   './index.html',
@@ -56,7 +56,7 @@ self.addEventListener('fetch', e => {
   // App-Seite: erst Netz (für Updates), sonst Speicher
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).then(res => {
+      fetch(req.url, { cache: 'no-cache' }).then(res => {
         const copy = res.clone();
         if (res.ok) caches.open(CACHE).then(c => c.put('./index.html', copy));
         return res;
