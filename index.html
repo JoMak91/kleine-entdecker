@@ -68,6 +68,10 @@ h1{margin:6px 0 18px;font-size:clamp(44px,13vmin,84px);line-height:.95;font-weig
 .bigletter small{font-size:.55em;margin-left:.1em;opacity:.75}
 .word{font-size:clamp(32px,9vmin,56px);font-weight:800;line-height:1}
 .word b{color:var(--c)}
+small.tr{display:block;font-size:.6em;opacity:.8;font-weight:700;line-height:1.15;margin-top:2px}
+.tl small.tr{font-size:.7em}
+.mbtn em{font-style:normal}
+.mbtn small.tr{font-size:.7em}
 .pic{font-size:clamp(90px,26vmin,190px);line-height:1;display:inline-block}
 .pic.huge{font-size:clamp(130px,38vmin,260px)}
 .objs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;max-width:460px}
@@ -230,14 +234,14 @@ input[type=range]{width:100%;accent-color:var(--abc);height:36px}
   <button class="round gear" id="gear" aria-label="Eltern-Bereich (gedrückt halten)">⚙️</button>
  </header>
  <div class="tiles">
-  <button class="tile t-num" data-cat="num"><span class="ti">1 2 3</span><span class="tl">Zahlen</span></button>
-  <button class="tile t-abc" data-cat="abc"><span class="ti">A B C</span><span class="tl">Buchstaben</span></button>
-  <button class="tile t-ani" data-cat="ani"><span class="ti">🐶🐮</span><span class="tl">Tiere</span></button>
-  <button class="tile t-col" data-cat="col"><span class="ti"><i class="dot" style="background:#FFD21F"></i><i class="dot" style="background:#2F6BFF"></i><i class="dot" style="background:#2DBE5B"></i></span><span class="tl">Farben</span></button>
-  <button class="tile t-shp" data-cat="shp"><span class="ti"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#fff"/></svg><svg viewBox="0 0 100 100"><polygon points="50,8 94,90 6,90" fill="#fff"/></svg><svg viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="8" fill="#fff"/></svg></span><span class="tl">Formen</span></button>
-  <button class="tile t-bub" data-cat="bub"><span class="ti">🫧</span><span class="tl">Blasen</span></button>
+  <button class="tile t-num" data-cat="num"><span class="ti">1 2 3</span><span class="tl" data-de="Zahlen" data-tr="Sayılar">Zahlen</span></button>
+  <button class="tile t-abc" data-cat="abc"><span class="ti">A B C</span><span class="tl" data-de="Buchstaben" data-tr="Harfler">Buchstaben</span></button>
+  <button class="tile t-ani" data-cat="ani"><span class="ti">🐶🐮</span><span class="tl" data-de="Tiere" data-tr="Hayvanlar">Tiere</span></button>
+  <button class="tile t-col" data-cat="col"><span class="ti"><i class="dot" style="background:#FFD21F"></i><i class="dot" style="background:#2F6BFF"></i><i class="dot" style="background:#2DBE5B"></i></span><span class="tl" data-de="Farben" data-tr="Renkler">Farben</span></button>
+  <button class="tile t-shp" data-cat="shp"><span class="ti"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#fff"/></svg><svg viewBox="0 0 100 100"><polygon points="50,8 94,90 6,90" fill="#fff"/></svg><svg viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="8" fill="#fff"/></svg></span><span class="tl" data-de="Formen" data-tr="Şekiller">Formen</span></button>
+  <button class="tile t-bub" data-cat="bub"><span class="ti">🫧</span><span class="tl" data-de="Blasen" data-tr="Baloncuklar">Blasen</span></button>
  </div>
- <div class="parent">Eltern: Zahnrad 1 Sekunde gedrückt halten</div>
+ <div class="parent" data-de="Eltern: Zahnrad 1 Sekunde gedrückt halten" data-tr="Ebeveyn: Çarkı 1 saniye basılı tut">Eltern: Zahnrad 1 Sekunde gedrückt halten</div>
 </section>
 
 <section id="explore" class="screen">
@@ -295,10 +299,10 @@ input[type=range]{width:100%;accent-color:var(--abc);height:36px}
   <button class="round close" id="mClose" aria-label="Schließen">✖</button>
   <div class="mtitle" id="mTitle">Zahlen</div>
   <div class="mbtns">
-   <button class="mbtn" data-m="explore"><span>👀</span>Entdecken</button>
-   <button class="mbtn alt" data-m="quiz"><span>🎮</span>Spielen</button>
-   <button class="mbtn math" data-m="math" id="mMath"><span>➕</span>Rechnen</button>
-   <button class="mbtn trace" data-m="trace" id="mTrace"><span>✏️</span>Nachspuren</button>
+   <button class="mbtn" data-m="explore"><span>👀</span><em data-de="Entdecken" data-tr="Keşfet">Entdecken</em></button>
+   <button class="mbtn alt" data-m="quiz"><span>🎮</span><em data-de="Spielen" data-tr="Oyna">Spielen</em></button>
+   <button class="mbtn math" data-m="math" id="mMath"><span>➕</span><em data-de="Rechnen" data-tr="Hesapla">Rechnen</em></button>
+   <button class="mbtn trace" data-m="trace" id="mTrace"><span>✏️</span><em data-de="Nachspuren" data-tr="Çizerek öğren">Nachspuren</em></button>
   </div>
  </div>
 </div>
@@ -306,7 +310,7 @@ input[type=range]{width:100%;accent-color:var(--abc);height:36px}
 <div id="done" class="overlay">
  <div class="panel done">
   <div class="trophy">🏆</div>
-  <h2>Toll gemacht!</h2>
+  <h2 data-de="Toll gemacht!" data-tr="Harika!">Toll gemacht!</h2>
   <div class="earned" id="earned"></div>
   <div class="row2">
    <button class="big" id="dAgain" aria-label="Nochmal spielen">🔁</button>
@@ -318,6 +322,13 @@ input[type=range]{width:100%;accent-color:var(--abc);height:36px}
 <div id="settings" class="overlay">
  <div class="panel set">
   <h2>Eltern-Bereich</h2>
+  <div class="srow col"><span>🌍 Sprache / Dil</span>
+   <div class="seg" id="sLang">
+    <button data-lang="de">Deutsch</button>
+    <button data-lang="tr">Türkçe</button>
+    <button data-lang="both">Beides<br><small>erst Deutsch, dann Türkisch</small></button>
+   </div>
+  </div>
   <label class="srow"><span>🗣️ Sprachausgabe</span><input type="checkbox" class="tog" id="sVoice"></label>
   <label class="srow"><span>🎵 Geräusche &amp; Musik</span><input type="checkbox" class="tog" id="sSfx"></label>
   <label class="srow"><span>📳 Vibration</span><input type="checkbox" class="tog" id="sVib"></label>
@@ -415,23 +426,46 @@ function svgShape(k,col,face){
  const f=face?'<circle cx="40" cy="48" r="6.5" fill="#fff" stroke="#2D2A4A" stroke-width="1.5"/><circle cx="60" cy="48" r="6.5" fill="#fff" stroke="#2D2A4A" stroke-width="1.5"/><circle cx="41" cy="49" r="3.2" fill="#2D2A4A"/><circle cx="61" cy="49" r="3.2" fill="#2D2A4A"/><path d="M42 61q8 7 16 0" fill="none" stroke="#2D2A4A" stroke-width="3.5" stroke-linecap="round"/>':'';
  return '<svg class="shape" viewBox="0 0 100 100" aria-hidden="true"><g fill="'+col+'" stroke="'+stroke+'" stroke-width="6" stroke-linejoin="round">'+SHP[k]+'</g>'+f+'</svg>';
 }
-const CATS={num:{t:'Zahlen',c:'var(--num)',len:10},abc:{t:'Buchstaben',c:'var(--abc)',len:ABC.length},ani:{t:'Tiere',c:'var(--ani)',len:ANI.length},bub:{t:'Blasen',c:'var(--bub)',len:0},col:{t:'Farben',c:'var(--col)',len:COLORS.length},shp:{t:'Formen',c:'var(--shp)',len:SHAPES.length}};
+const CATS={num:{tr:'Sayılar',t:'Zahlen',c:'var(--num)',len:10},abc:{tr:'Harfler',t:'Buchstaben',c:'var(--abc)',get len(){return ALPHA().length}},ani:{tr:'Hayvanlar',t:'Tiere',c:'var(--ani)',len:ANI.length},bub:{tr:'Baloncuklar',t:'Blasen',c:'var(--bub)',len:0},col:{tr:'Renkler',t:'Farben',c:'var(--col)',len:COLORS.length},shp:{tr:'Şekiller',t:'Formen',c:'var(--shp)',len:SHAPES.length}};
 const PRAISE=['Super!','Toll!','Klasse!','Prima!','Spitze!','Richtig!','Juhu!','Sehr gut!'];
+const PRAISE_TR=['Süper!','Harika!','Aferin!','Bravo!','Çok güzel!','Doğru!'];
+const RETRY_TR=['Hmm, tekrar dene!','Bir daha dene!','Neredeyse! Tekrar dene!'];
+/* ---------- Türkisch ---------- */
+const LANG=()=>settings.lang||'de';
+const capTR=s=>s?s[0].toLocaleUpperCase('tr-TR')+s.slice(1):s;
+const lcL=s=>LANG()==='tr'?s.toLocaleLowerCase('tr-TR'):s.toLowerCase();
+function SP(de,tr){const m=(x,l)=>[].concat(x).map(v=>typeof v==='string'?{t:v,lang:l}:{...v,lang:l});const D=m(de,'de'),T=m(tr,'tr');return LANG()==='de'?D:LANG()==='tr'?T:D.concat(T)}
+function sayL(de,tr){return say(...SP(de,tr))}
+function dual(de,tr){return LANG()==='de'?de:LANG()==='tr'?tr:`${de}<small class="tr">${tr}</small>`}
+function dualT(de,tr){return LANG()==='de'?de:LANG()==='tr'?tr:de+' · '+tr}
+const NUMTR=['sıfır','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz','on'];
+const NOBJ_TR=[null,'elma','balon','civciv','yıldız','araba','çiçek','çilek','balık','oyuncak ayı','muz'];
+const TRN={A:'a',B:'be',C:'ce',D:'de',E:'e',F:'fe',G:'ge',H:'he',I:'i',J:'je',K:'ke',L:'le',M:'me',N:'ne',O:'o',P:'pe',Q:'kü',R:'re',S:'se',T:'te',U:'u',V:'ve',W:'çift ve',X:'iks',Y:'ye',Z:'ze'};
+const ABCW_TR={Affe:'maymun',Ball:'top',Clown:'palyaço',Dino:'dinozor',Elefant:'fil',Fisch:'balık',Giraffe:'zürafa',Hund:'köpek',Igel:'kirpi',Jojo:'yoyo',Katze:'kedi','Löwe':'aslan',Maus:'fare',Nest:'yuva',Oktopus:'ahtapot',Pinguin:'penguen',Qualle:'denizanası',Rakete:'roket',Sonne:'güneş',Tiger:'kaplan',Ufo:'ufo',Vogel:'kuş',Wal:'balina',Xylophon:'ksilofon',Yak:'yak',Zebra:'zebra'};
+const ABC_TR=[['A','a','arı','🐝'],['B','be','balık','🐟'],['C','ce','civciv','🐥'],['Ç','çe','çiçek','🌸'],['D','de','deve','🐪'],['E','e','elma','🍎'],['F','fe','fil','🐘'],['G','ge','gemi','🚢'],['Ğ','yumuşak ge','yağmur','🌧️'],['H','he','horoz','🐓'],['I','ı','ıspanak','🥬'],['İ','i','inek','🐄'],['J','je','jaguar','🐆'],['K','ke','kedi','🐱'],['L','le','limon','🍋'],['M','me','maymun','🐒'],['N','ne','nota','🎵'],['O','o','oyuncak','🧸'],['Ö','ö','ördek','🦆'],['P','pe','papağan','🦜'],['R','re','roket','🚀'],['S','se','saat','⏰'],['Ş','şe','şemsiye','☂️'],['T','te','tavşan','🐰'],['U','u','uçak','✈️'],['Ü','ü','üzüm','🍇'],['V','ve','vapur','⛴️'],['Y','ye','yıldız','⭐'],['Z','ze','zürafa','🦒']];
+const ALPHA=()=>LANG()==='tr'?ABC_TR:ABC;
+function hlWord(w,L){const i=w.toLocaleLowerCase('tr-TR').indexOf(L.toLocaleLowerCase('tr-TR'));const W=LANG()==='tr'?capTR(w):w;return i<0?W:W.slice(0,i)+'<b>'+W[i]+'</b>'+W.slice(i+1)}
+const ANI_TR={Hund:'köpek',Katze:'kedi',Kuh:'inek',Schwein:'domuz',Schaf:'koyun',Pferd:'at',Ente:'ördek',Hahn:'horoz',Frosch:'kurbağa','Löwe':'aslan',Elefant:'fil',Ziege:'keçi',Eule:'baykuş',Biene:'arı',Maus:'fare',Affe:'maymun',Schlange:'yılan',Wolf:'kurt',Huhn:'tavuk','Küken':'civciv',Taube:'güvercin',Spatz:'serçe',Rabe:'karga',Papagei:'papağan',Pinguin:'penguen','Bär':'ayı',Tiger:'kaplan',Gorilla:'goril',Wal:'balina',Delfin:'yunus',Fisch:'balık',Krokodil:'timsah',Zebra:'zebra',Kamel:'deve',Fuchs:'tilki',Igel:'kirpi',Robbe:'fok',Grille:'cırcır böceği',Hirsch:'geyik',Hase:'tavşan','Schildkröte':'kaplumbağa',Giraffe:'zürafa'};
+const QUIET_TR={Hase:'Ben çok hızlı zıplarım!','Schildkröte':'Ben çok yavaşım!',Giraffe:'Benim boynum çok uzun!'};
+const ANT=a=>capTR(ANI_TR[a.n]||a.n);
+const COL_TR={Rot:['kırmızı','Çilek'],Blau:['mavi','Balina'],Gelb:['sarı','Muz'],'Grün':['yeşil','Kurbağa'],Orange:['turuncu','Portakal'],Lila:['mor','Üzüm'],Rosa:['pembe','Domuz'],Braun:['kahverengi','Ayı'],Schwarz:['siyah','Şapka'],'Weiß':['beyaz','Kardan adam']};
+const SHP_TR={kreis:['daire','Top gibi yuvarlak!'],quadrat:['kare','Dört eşit kenar, hediye kutusu gibi!'],dreieck:['üçgen','Üç köşe, pizza dilimi gibi!'],stern:['yıldız','Gökyüzünde parlar!'],herz:['kalp','Seni seviyorum!'],rechteck:['dikdörtgen','Kapı gibi uzun!'],oval:['oval','Yumurta gibi!'],raute:['baklava dilimi','Uçurtma gibi!']};
+function applyLang(){$$('[data-de]').forEach(el=>el.innerHTML=dual(el.dataset.de,el.dataset.tr));document.documentElement.lang=LANG()==='tr'?'tr':'de'}
 const RETRY=['Hmm, nochmal!','Versuch es nochmal!','Fast! Probier nochmal!'];
 
 /* ---------- Einstellungen & Sterne ---------- */
-const settings=Object.assign({voice:true,sfx:true,vib:true,rate:0.9,level:1},store.get('settings',{}));
+const settings=Object.assign({lang:'de',voice:true,sfx:true,vib:true,rate:0.9,level:1},store.get('settings',{}));
 let stars=store.get('stars',0);
 const saveSet=()=>store.set('settings',settings);
 function paintStars(bump){$$('.starN').forEach(e=>e.textContent=stars);if(bump)$$('.stars').forEach(e=>{e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')})}
 
 /* ---------- Stimme ---------- */
-const TTS='speechSynthesis' in window;let voice=null,sayTok=0;
-function pickVoice(){if(!TTS)return;const vs=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));voice=vs.find(v=>/google/i.test(v.name))||vs.find(v=>/anna|petra|helena|katja|marlene|vicki/i.test(v.name))||vs[0]||null;}
+const TTS='speechSynthesis' in window;let voice=null,sayTok=0;const voices={de:null,tr:null};
+function pickVoice(){if(!TTS)return;const all=speechSynthesis.getVoices();for(const l of ['de','tr']){const vs=all.filter(v=>v.lang.toLowerCase().replace('_','-').startsWith(l));voices[l]=vs.find(v=>/google/i.test(v.name))||(l==='de'?vs.find(v=>/anna|petra|helena|katja|marlene|vicki/i.test(v.name)):null)||vs[0]||null}voice=voices.de}
 if(TTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
 function say1(text,o={}){return new Promise(res=>{
  if(!settings.voice||!TTS){res();return}
- const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';if(voice)u.voice=voice;
+ const lg=o.lang||'de',u=new SpeechSynthesisUtterance(text);u.lang=lg==='tr'?'tr-TR':'de-DE';if(voices[lg])u.voice=voices[lg];
  u.rate=(o.rate||1)*settings.rate;u.pitch=o.pitch??1.15;u.volume=1;
  let done=false;const fin=()=>{if(!done){done=true;res()}};u.onend=fin;u.onerror=fin;
  setTimeout(fin,1800+text.length*130);speechSynthesis.speak(u);
@@ -559,7 +593,7 @@ async function animalSound(a){
  if(t!==sayTok)return;
  return synthSound(a);
 }
-async function sayThenAnimal(text,a){const ok=await say(text);if(!ok)return false;const t=sayTok;await animalSound(a);return t===sayTok}
+async function sayThenAnimal(parts,a){const ok=await say(...[].concat(parts));if(!ok)return false;const t=sayTok;await animalSound(a);return t===sayTok}
 loadCustom();
 
 /* ---------- Konfetti ---------- */
@@ -589,41 +623,44 @@ addEventListener('popstate',()=>{if(['explore','quiz','trace','bubbles'].include
 $$('[data-home]').forEach(b=>b.addEventListener('click',goHome));
 function anim(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
 
-$('#go').addEventListener('click',()=>{actx();sfx.hello();show('home');paintStars();say('Hallo! Was möchtest du heute lernen?')});
+$('#go').addEventListener('click',()=>{actx();sfx.hello();show('home');paintStars();sayL('Hallo! Was möchtest du heute lernen?','Merhaba! Bugün ne öğrenmek istersin?')});
 
 let modeCat='num';
-$$('.tile').forEach(t=>t.addEventListener('click',()=>{if(t.dataset.cat==='bub'){sfx.pop();openBubbles();return}modeCat=t.dataset.cat;theme(modeCat);sfx.pop();$('#mTitle').textContent=CATS[modeCat].t;$('#mMath').hidden=modeCat!=='num';$('#mTrace').hidden=!['num','abc'].includes(modeCat);overlay('mode',true);say(CATS[modeCat].t+'!')}));
+$$('.tile').forEach(t=>t.addEventListener('click',()=>{if(t.dataset.cat==='bub'){sfx.pop();openBubbles();return}modeCat=t.dataset.cat;theme(modeCat);sfx.pop();$('#mTitle').textContent=dualT(CATS[modeCat].t,CATS[modeCat].tr);$('#mMath').hidden=modeCat!=='num';$('#mTrace').hidden=!['num','abc'].includes(modeCat);overlay('mode',true);sayL(CATS[modeCat].t+'!',CATS[modeCat].tr+'!')}));
 $('#mClose').addEventListener('click',()=>{overlay('mode',false);sfx.tap()});
 $('#mode').addEventListener('click',e=>{if(e.target.id==='mode')overlay('mode',false)});
 $$('.mbtn').forEach(b=>b.addEventListener('click',()=>{overlay('mode',false);sfx.swoosh();const m=b.dataset.m;if(m==='trace'){openTrace(modeCat);return}m==='explore'?openExplore(modeCat):openQuiz(modeCat,m==='math'?'math':'quiz')}));
 
 /* ---------- Entdecken ---------- */
 const ex={cat:'num',i:0,counted:0};
-function openExplore(cat){enterSub();ex.cat=cat;ex.i=0;$('#exTitle').textContent=CATS[cat].t;show('explore');paintStars();renderCard(0)}
+function openExplore(cat){enterSub();ex.cat=cat;ex.i=0;$('#exTitle').textContent=dualT(CATS[cat].t,CATS[cat].tr);show('explore');paintStars();renderCard(0)}
 function renderCard(dir){
  const c=$('#card');ex.counted=0;
  $('#prog').style.width=((ex.i+1)/CATS[ex.cat].len*100)+'%';
  if(ex.cat==='num'){const n=ex.i+1,o=NUMOBJ[n];
-  c.innerHTML=`<button class="bignum" id="hero">${n}</button><div class="word">${NUMW[n]}</div><div class="objs">${Array.from({length:n},(_,k)=>`<button class="obj" style="animation-delay:${k*70}ms">${o[0]}</button>`).join('')}</div><div class="tip">👆 Tippe zum Zählen</div>`;
- }else if(ex.cat==='abc'){const [L,,w,e]=ABC[ex.i];
-  c.innerHTML=`<button class="bigletter" id="hero">${L}<small>${L.toLowerCase()}</small></button><button class="pic" id="pic">${e}</button><div class="word"><b>${w[0]}</b>${w.slice(1)}</div>`;
+  c.innerHTML=`<button class="bignum" id="hero">${n}</button><div class="word">${dual(NUMW[n],capTR(NUMTR[n]))}</div><div class="objs">${Array.from({length:n},(_,k)=>`<button class="obj" style="animation-delay:${k*70}ms">${o[0]}</button>`).join('')}</div><div class="tip">${dualT('👆 Tippe zum Zählen','👆 Saymak için dokun')}</div>`;
+ }else if(ex.cat==='abc'){const [L,,w,e]=ALPHA()[ex.i];
+  c.innerHTML=`<button class="bigletter" id="hero">${L}<small>${lcL(L)}</small></button><button class="pic" id="pic">${e}</button><div class="word">${LANG()==='both'?hlWord(w,L)+'<small class="tr">'+(ABCW_TR[w]||'')+'</small>':hlWord(w,L)}</div>`;
  }else if(ex.cat==='col'){const C=COLORS[ex.i],ink=(C.n==='Gelb'||C.n==='Weiß')?'var(--ink)':C.v;
-  c.innerHTML=`<button class="shapebtn" id="hero">${svgShape('klecks',C.v,true)}</button><div class="word" style="color:${ink}">${C.n}</div><button class="pic" id="pic">${C.o}</button>`;
+  c.innerHTML=`<button class="shapebtn" id="hero">${svgShape('klecks',C.v,true)}</button><div class="word" style="color:${ink}">${dual(C.n,capTR(COL_TR[C.n][0]))}</div><button class="pic" id="pic">${C.o}</button>`;
  }else if(ex.cat==='shp'){const S=SHAPES[ex.i];
-  c.innerHTML=`<button class="shapebtn" id="hero">${svgShape(S.k,SHC[ex.i],true)}</button><div class="word">${cap(S.a)} ${S.n}</div><button class="pic" id="pic">${S.o}</button>`;
+  c.innerHTML=`<button class="shapebtn" id="hero">${svgShape(S.k,SHC[ex.i],true)}</button><div class="word">${dual(cap(S.a)+' '+S.n,capTR(SHP_TR[S.k][0]))}</div><button class="pic" id="pic">${S.o}</button>`;
  }else{const a=ANI[ex.i];
-  c.innerHTML=`<div class="bubble" id="bub">${a.s}</div><button class="pic huge" id="hero">${a.e}</button><div class="word">${cap(a.a)} ${a.n}</div>`;
+  c.innerHTML=`<div class="bubble" id="bub">${a.s}</div><button class="pic huge" id="hero">${a.e}</button><div class="word">${dual(cap(a.a)+' '+a.n,ANT(a))}</div>`;
  }
  c.className='card '+(dir>0?'fromR':dir<0?'fromL':'fromN');
  speakCard();
 }
+function animalIntro(a){return LANG()==='both'?SP(cap(a.a)+' '+a.n+'!',ANT(a)+'!'):SP(cap(a.a)+' '+a.n+' macht',ANT(a)+' şöyle yapar')}
 function speakCard(){
  const hero=$('#hero');if(hero)anim(hero,'wig');
- if(ex.cat==='num'){const n=ex.i+1,o=NUMOBJ[n];say(NUMW[n],n===1?'Ein '+o[1]+'!':NUMW[n]+' '+o[2]+'!')}
- else if(ex.cat==='abc'){const [,ph,w]=ABC[ex.i];say(ph,ph+' wie '+w+'!')}
- else if(ex.cat==='col'){const C=COLORS[ex.i];say(C.n+'!',C.on+' ist '+C.n.toLowerCase()+'.')}
- else if(ex.cat==='shp'){const S=SHAPES[ex.i];say(cap(S.a)+' '+S.n+'!',S.t)}
- else{const a=ANI[ex.i];anim($('#bub'),'show');a.quiet?say(cap(a.a)+' '+a.n+'!',{t:a.s,pitch:a.p}):sayThenAnimal(cap(a.a)+' '+a.n+' macht',a)}
+ if(ex.cat==='num'){const n=ex.i+1,o=NUMOBJ[n];sayL([NUMW[n],n===1?'Ein '+o[1]+'!':NUMW[n]+' '+o[2]+'!'],[capTR(NUMTR[n])+'!',capTR(NUMTR[n])+' '+NOBJ_TR[n]+'!'])}
+ else if(ex.cat==='abc'){const [L,ph,w]=ALPHA()[ex.i];
+  if(LANG()==='tr')say(...SP([],[capTR(ph)+'!',capTR(ph)+', '+w+'!']));
+  else sayL([ph,ph+' wie '+w+'!'],[capTR(ABCW_TR[w]||w)+'!'])}
+ else if(ex.cat==='col'){const C=COLORS[ex.i],T=COL_TR[C.n];sayL([C.n+'!',C.on+' ist '+C.n.toLowerCase()+'.'],[capTR(T[0])+'!',T[1]+' '+T[0]+'.'])}
+ else if(ex.cat==='shp'){const S=SHAPES[ex.i],T=SHP_TR[S.k];sayL([cap(S.a)+' '+S.n+'!',S.t],[capTR(T[0])+'!',T[1]])}
+ else{const a=ANI[ex.i];anim($('#bub'),'show');a.quiet?sayL([cap(a.a)+' '+a.n+'!',{t:a.s,pitch:a.p}],[ANT(a)+'!',{t:QUIET_TR[a.n]||a.s,pitch:a.p}]):sayThenAnimal(animalIntro(a),a)}
 }
 $('#card').addEventListener('click',e=>{
  const obj=e.target.closest('.obj');
@@ -631,14 +668,14 @@ $('#card').addEventListener('click',e=>{
   const n=ex.i+1;
   if(obj.classList.contains('on')){anim(obj,'jmp');return}
   ex.counted++;obj.dataset.n=ex.counted;obj.classList.add('on');anim(obj,'jmp');sfx.count(ex.counted);
-  if(ex.counted<n)say(NUMW[ex.counted]);
-  else{const o=NUMOBJ[n];say(NUMW[ex.counted]).then(ok=>{if(!ok)return;sfx.good();burstAt($('#hero'),60);say('Super! '+(n===1?'Ein '+o[1]:NUMW[n]+' '+o[2])+'!')})}
+  if(ex.counted<n)sayL(NUMW[ex.counted],capTR(NUMTR[ex.counted]));
+  else{const o=NUMOBJ[n];sayL(NUMW[ex.counted],capTR(NUMTR[ex.counted])).then(ok=>{if(!ok)return;sfx.good();burstAt($('#hero'),60);sayL('Super! '+(n===1?'Ein '+o[1]:NUMW[n]+' '+o[2])+'!','Süper! '+capTR(NUMTR[n])+' '+NOBJ_TR[n]+'!')})}
   return}
  if(e.target.closest('#hero')){if(ex.cat==='num')$$('#card .obj').forEach(o=>o.classList.remove('on')),ex.counted=0;sfx.pop();speakCard();return}
  if(e.target.closest('#pic')){anim($('#pic'),'wig');sfx.pop();
-  if(ex.cat==='abc')say(ABC[ex.i][2]+'!');
-  else if(ex.cat==='col'){const C=COLORS[ex.i];say(C.on+' ist '+C.n.toLowerCase()+'!')}
-  else if(ex.cat==='shp')say(SHAPES[ex.i].t)}
+  if(ex.cat==='abc'){const w=ALPHA()[ex.i][2];LANG()==='tr'?say(...SP([],capTR(w)+'!')):sayL(w+'!',capTR(ABCW_TR[w]||w)+'!')}
+  else if(ex.cat==='col'){const C=COLORS[ex.i],T=COL_TR[C.n];sayL(C.on+' ist '+C.n.toLowerCase()+'!',T[1]+' '+T[0]+'!')}
+  else if(ex.cat==='shp'){const S=SHAPES[ex.i];sayL(S.t,SHP_TR[S.k][1])}}
 });
 function move(d){const L=CATS[ex.cat].len;ex.i=(ex.i+d+L)%L;sfx.swoosh();renderCard(d)}
 $('#prev').addEventListener('click',()=>move(-1));
@@ -657,13 +694,14 @@ function mathQ(){
  const L=settings.level,max=L===1?5:10,minus=L>1&&Math.random()<.45;
  let a,b;if(minus){a=rand(2,max);b=rand(1,Math.min(a-1,L===2?3:a-1))}else{a=rand(1,max-1);b=rand(1,Math.min(max-a,L===2?4:max-a))}
  const ans=minus?a-b:a+b,k=L+1,opts=choices(ans,k,()=>rand(Math.max(0,ans-3),Math.min(10,ans+3)));
- const O=NUMOBJ[rand(1,10)],nm=n=>n===1?'1 '+O[1]:n+' '+O[2],it=(n,c='')=>Array.from({length:n},()=>`<span class="${c}">${O[0]}</span>`).join('');
+ const oi=rand(1,10),O=NUMOBJ[oi],OT=NOBJ_TR[oi],nm=n=>n===1?'1 '+O[1]:n+' '+O[2],it=(n,c='')=>Array.from({length:n},()=>`<span class="${c}">${O[0]}</span>`).join('');
  const w=minus?'minus':'plus';
  const visual=minus
   ?`<div class="eq"><div class="grp">${it(a-b)}${it(b,'gone')}</div><div class="sum">${a} − ${b} = <b id="res">?</b></div></div>`
   :`<div class="eq"><div class="grp">${it(a)}</div><span class="op">+</span><div class="grp">${it(b)}</div><div class="sum">${a} + ${b} = <b id="res">?</b></div></div>`;
  const askTxt=minus?`${nm(a)}. ${b} ${b===1?'ist':'sind'} weg. Wie viele bleiben übrig?`:`${nm(a)} und ${nm(b)}. Wie viele sind das zusammen?`;
- return{answer:ans,opts:opts.map(v=>({key:v,html:v})),text:minus?'Wie viele bleiben?':'Wie viele zusammen?',visual,ask:[askTxt],praise:[`${a} ${w} ${b} ist ${ans}!`],
+ const askTr=minus?`${a} ${OT}. ${b} tanesi gitti. Kaç tane kaldı?`:`${a} ${OT} ve ${b} ${OT}. Toplam kaç tane?`;
+ return{answer:ans,opts:opts.map(v=>({key:v,html:v})),text:minus?dualT('Wie viele bleiben?','Kaç tane kaldı?'):dualT('Wie viele zusammen?','Toplam kaç?'),visual,ask:SP(askTxt,askTr),praise:{de:[`${a} ${w} ${b} ist ${ans}!`],tr:[`${a} ${minus?'eksi':'artı'} ${b}, ${ans} eder!`]},
   onRight(){const r=$('#res');if(r){r.textContent=ans;r.classList.add('show')}}};
 }
 
@@ -672,11 +710,11 @@ let drag=null;
 function holeSVG(k){return '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="rgba(45,42,74,.13)" stroke="rgba(45,42,74,.4)" stroke-width="4" stroke-dasharray="9 7" stroke-linejoin="round">'+SHP[k]+'</g></svg>'}
 function dragRound(){
  const L=settings.level,n=[4,6,8][L-1],k=L+1,ids=shuffle(Array.from({length:n},(_,i)=>i)).slice(0,k),cols=shuffle(SHC.slice());
- qz.q={ask:['Schieb jede Form in das passende Loch!'],left:k};qz.locked=false;drag=null;
- $('#ptext').textContent='Schieb die Formen ins passende Loch!';$('#visual').innerHTML='';
+ qz.q={ask:SP('Schieb jede Form in das passende Loch!','Her şekli doğru deliğe sürükle!'),left:k};qz.locked=false;drag=null;
+ $('#ptext').textContent=dualT('Schieb die Formen ins passende Loch!','Şekilleri doğru deliğe sürükle!');$('#visual').innerHTML='';
  const o=$('#opts');o.className='board';
  o.innerHTML=`<div class="row">${shuffle(ids.slice()).map(i=>`<div class="hole" data-k="${i}">${holeSVG(SHAPES[i].k)}</div>`).join('')}</div>`+
-  `<div class="hint2">👆 Form festhalten und ins Loch schieben</div>`+
+  `<div class="hint2">${dualT('👆 Form festhalten und ins Loch schieben','👆 Şekli tut ve deliğe sürükle')}</div>`+
   `<div class="row">${shuffle(ids.slice()).map((i,j)=>`<div class="piece" data-k="${i}" data-c="${cols[j]}" style="animation-delay:${j*90}ms">${svgShape(SHAPES[i].k,cols[j],true)}</div>`).join('')}</div>`;
  ask();
 }
@@ -685,7 +723,7 @@ $('#opts').addEventListener('pointerdown',e=>{
  const p=e.target.closest('.piece');if(!p||drag||qz.locked||p.classList.contains('placed'))return;
  e.preventDefault();try{p.setPointerCapture(e.pointerId)}catch(_){}
  p.classList.remove('back','home');p.classList.add('drag');drag={p,x:e.clientX,y:e.clientY,id:e.pointerId};
- sfx.tap();const S=SHAPES[+p.dataset.k];say(cap(S.a)+' '+S.n+'!');
+ sfx.tap();const S=SHAPES[+p.dataset.k];sayL(cap(S.a)+' '+S.n+'!',capTR(SHP_TR[S.k][0])+'!');
 });
 $('#opts').addEventListener('pointermove',e=>{
  if(!drag||e.pointerId!==drag.id)return;
@@ -698,7 +736,7 @@ function endDrag(e){
  const h=holeAt(e.clientX,e.clientY);
  if(h&&!h.classList.contains('filled')&&h.dataset.k===p.dataset.k){placePiece(p,h,dx,dy);return}
  p.classList.add('back');p.style.transform='';
- if(h&&!h.classList.contains('filled')){sfx.bad();anim(h,'wig');say(pick(['Hmm, das passt nicht!','Das passt hier nicht. Probier ein anderes Loch!']))}
+ if(h&&!h.classList.contains('filled')){sfx.bad();anim(h,'wig');sayL(pick(['Hmm, das passt nicht!','Das passt hier nicht. Probier ein anderes Loch!']),pick(['Hmm, bu buraya uymuyor!','Bu uymadı. Başka bir delik dene!']))}
 }
 $('#opts').addEventListener('pointerup',endDrag);$('#opts').addEventListener('pointercancel',endDrag);
 function placePiece(p,h,dx,dy){
@@ -708,14 +746,14 @@ function placePiece(p,h,dx,dy){
  h.classList.add('filled');
  setTimeout(()=>{p.classList.add('placed');h.innerHTML=svgShape(S.k,p.dataset.c,true);burstAt(h,30)},250);
  qz.q.left--;
- if(qz.q.left>0){say('Super! '+cap(S.a)+' '+S.n+' passt!');return}
+ if(qz.q.left>0){sayL('Super! '+cap(S.a)+' '+S.n+' passt!','Süper! '+capTR(SHP_TR[S.k][0])+' yerine oturdu!');return}
  roundDone(id);
 }
 async function roundDone(id){
  qz.locked=true;stars++;qz.earned++;store.set('stars',stars);paintStars(true);qz.round++;renderDots();
  await wait(350);rain();const milestone=stars%10===0;
- await Promise.race([say(pick(PRAISE),'Alle Formen passen!'),wait(6000)]);
- if(milestone&&id===qz.id){sfx.fanfare();await say('Wow! '+stars+' Sterne!')}
+ await Promise.race([sayL([pick(PRAISE),'Alle Formen passen!'],[pick(PRAISE_TR),'Bütün şekiller yerinde!']),wait(6000)]);
+ if(milestone&&id===qz.id){sfx.fanfare();await sayL('Wow! '+stars+' Sterne!','Vay! '+stars+' yıldız!')}
  await wait(400);if(id===qz.id&&cur==='quiz')nextQ();
 }
 function renderDots(){$('#dots').innerHTML=Array.from({length:qz.total},(_,i)=>`<i class="${i<qz.round?'on':''}">${i<qz.round?'★':''}</i>`).join('')}
@@ -723,23 +761,24 @@ function choices(ans,k,gen){const s=new Set([ans]);let g=0;while(s.size<k&&g++<3
 function makeQ(cat){
  const k=settings.level+1;
  if(cat==='num'){const max=settings.level===1?5:10,ans=rand(1,max),opts=choices(ans,k,()=>rand(1,max));
-  const base={answer:ans,opts:opts.map(v=>({key:v,html:v})),praise:[NUMW[ans]+'!']};
-  if(Math.random()<.5){const o=NUMOBJ[rand(1,10)];return{...base,text:'Wie viele?',visual:Array.from({length:ans},()=>`<span class="obj">${o[0]}</span>`).join(''),ask:['Wie viele '+o[2]+' siehst du?']}}
-  return{...base,text:'Wo ist die '+NUMW[ans]+'?',visual:'',ask:['Wo ist die '+NUMW[ans]+'?']}}
- if(cat==='abc'){const pool=settings.level===1?ABC.slice(0,10):ABC,ans=rand(0,pool.length-1),opts=choices(ans,k,()=>rand(0,pool.length-1)),[L,ph,w]=pool[ans];
-  return{answer:ans,opts:opts.map(i=>({key:i,html:pool[i][0]})),text:'Wo ist das '+L+'?',visual:'',ask:['Wo ist das '+ph+'?'],praise:[ph+' wie '+w+'!']}}
+  const base={answer:ans,opts:opts.map(v=>({key:v,html:v})),praise:{de:[NUMW[ans]+'!'],tr:[capTR(NUMTR[ans])+'!']}};
+  if(Math.random()<.5){const oi=rand(1,10),o=NUMOBJ[oi];return{...base,text:dualT('Wie viele?','Kaç tane?'),visual:Array.from({length:ans},()=>`<span class="obj">${o[0]}</span>`).join(''),ask:SP('Wie viele '+o[2]+' siehst du?','Kaç tane '+NOBJ_TR[oi]+' görüyorsun?')}}
+  return{...base,text:dualT('Wo ist die '+NUMW[ans]+'?',capTR(NUMTR[ans])+' nerede?'),visual:'',ask:SP('Wo ist die '+NUMW[ans]+'?',capTR(NUMTR[ans])+' nerede?')}}
+ if(cat==='abc'){const A=ALPHA(),pool=settings.level===1?A.slice(0,10):A,ans=rand(0,pool.length-1),opts=choices(ans,k,()=>rand(0,pool.length-1)),[L,ph,w]=pool[ans];
+  if(LANG()==='tr')return{answer:ans,opts:opts.map(i=>({key:i,html:pool[i][0]})),text:L+' nerede?',visual:'',ask:SP([],capTR(ph)+' nerede?'),praise:{de:[],tr:[capTR(ph)+', '+w+'!']}};
+  return{answer:ans,opts:opts.map(i=>({key:i,html:pool[i][0]})),text:dualT('Wo ist das '+L+'?',L+' nerede?'),visual:'',ask:SP('Wo ist das '+ph+'?',capTR(TRN[L])+' nerede?'),praise:{de:[ph+' wie '+w+'!'],tr:[capTR(ABCW_TR[w]||w)+'!']}}}
  if(cat==='col'){const n=[4,7,10][settings.level-1],ans=rand(0,n-1),opts=choices(ans,k,()=>rand(0,n-1)),C=COLORS[ans];
-  const base={answer:ans,opts:opts.map(i=>({key:i,html:svgShape('klecks',COLORS[i].v,false)})),praise:['Das ist '+C.n.toLowerCase()+'!']};
-  if(settings.level>1&&Math.random()<.45){const obj=C.on.split(' ');return{...base,text:'Welche Farbe?',visual:`<span class="pic">${C.o}</span>`,ask:['Welche Farbe hat '+obj[0].toLowerCase()+' '+obj[1]+'?'],praise:[C.on+' ist '+C.n.toLowerCase()+'!']}}
-  return{...base,text:'Wo ist '+C.n+'?',visual:'',ask:['Wo ist '+C.n.toLowerCase()+'?']}}
+  const T=COL_TR[C.n],base={answer:ans,opts:opts.map(i=>({key:i,html:svgShape('klecks',COLORS[i].v,false)})),praise:{de:['Das ist '+C.n.toLowerCase()+'!'],tr:['Bu '+T[0]+'!']}};
+  if(settings.level>1&&Math.random()<.45){const obj=C.on.split(' ');return{...base,text:dualT('Welche Farbe?','Hangi renk?'),visual:`<span class="pic">${C.o}</span>`,ask:SP('Welche Farbe hat '+obj[0].toLowerCase()+' '+obj.slice(1).join(' ')+'?',T[1]+' ne renk?'),praise:{de:[C.on+' ist '+C.n.toLowerCase()+'!'],tr:[T[1]+' '+T[0]+'!']}}}
+  return{...base,text:dualT('Wo ist '+C.n+'?',capTR(T[0])+' nerede?'),visual:'',ask:SP('Wo ist '+C.n.toLowerCase()+'?',capTR(T[0])+' nerede?')}}
  if(cat==='shp'){const n=[4,6,8][settings.level-1],ans=rand(0,n-1),opts=choices(ans,k,()=>rand(0,n-1)),S=SHAPES[ans],cols=shuffle(SHC.slice());
-  return{answer:ans,opts:opts.map((i,j)=>({key:i,html:svgShape(SHAPES[i].k,cols[j],false)})),text:'Wo ist '+S.a+' '+S.n+'?',visual:'',ask:['Wo ist '+S.a+' '+S.n+'?'],praise:[cap(S.a)+' '+S.n+'!']}}
+  return{answer:ans,opts:opts.map((i,j)=>({key:i,html:svgShape(SHAPES[i].k,cols[j],false)})),text:dualT('Wo ist '+S.a+' '+S.n+'?',capTR(SHP_TR[S.k][0])+' nerede?'),visual:'',ask:SP('Wo ist '+S.a+' '+S.n+'?',capTR(SHP_TR[S.k][0])+' nerede?'),praise:{de:[cap(S.a)+' '+S.n+'!'],tr:[capTR(SHP_TR[S.k][0])+'!']}}}
  const n=settings.level===1?18:ANI.length,ans=rand(0,n-1),opts=choices(ans,k,()=>rand(0,n-1)),a=ANI[ans];
- const base={answer:ans,opts:opts.map(i=>({key:i,html:ANI[i].e})),praise:a.quiet?[cap(a.a)+' '+a.n+'!']:[],praiseAnimal:a.quiet?null:a};
- if(!a.quiet&&Math.random()<.5)return{...base,text:'Wer macht dieses Geräusch?',visual:'',ask:[],askAnimal:a};
- return{...base,text:'Wo ist '+a.a+' '+a.n+'?',visual:'',ask:['Wo ist '+a.a+' '+a.n+'?']};
+ const base={answer:ans,opts:opts.map(i=>({key:i,html:ANI[i].e})),praise:a.quiet?{de:[cap(a.a)+' '+a.n+'!'],tr:[ANT(a)+'!']}:{de:[],tr:[]},praiseAnimal:a.quiet?null:a};
+ if(!a.quiet&&Math.random()<.5)return{...base,text:dualT('Wer macht dieses Geräusch?','Bu sesi kim çıkarıyor?'),visual:'',ask:[],askAnimal:a};
+ return{...base,text:dualT('Wo ist '+a.a+' '+a.n+'?',ANT(a)+' nerede?'),visual:'',ask:SP('Wo ist '+a.a+' '+a.n+'?',ANT(a)+' nerede?')};
 }
-async function ask(){const p=$('#prompt'),q=qz.q;p.classList.add('talk');await(q.askAnimal?sayThenAnimal('Wer macht so?',q.askAnimal):say(...q.ask));p.classList.remove('talk')}
+async function ask(){const p=$('#prompt'),q=qz.q;p.classList.add('talk');await(q.askAnimal?sayThenAnimal(SP('Wer macht so?','Kim böyle yapar?'),q.askAnimal):say(...q.ask));p.classList.remove('talk')}
 function nextQ(){
  if(qz.round>=qz.total){finish();return}
  if(qz.cat==='shp'){dragRound();return}
@@ -759,15 +798,15 @@ $('#opts').addEventListener('click',async e=>{
   $$('.opt').forEach(x=>{if(x!==b)x.style.opacity=.25});
   const milestone=stars%10===0;
   const pa=q.praiseAnimal;
-  await Promise.race([pa?sayThenAnimal(pick(PRAISE)+' '+cap(pa.a)+' '+pa.n+'!',pa):say(pick(PRAISE),...q.praise),wait(7000)]);
-  if(milestone&&id===qz.id){sfx.fanfare();rain();await say('Wow! '+stars+' Sterne!')}
+  await Promise.race([pa?sayThenAnimal(SP(pick(PRAISE)+' '+cap(pa.a)+' '+pa.n+'!',pick(PRAISE_TR)+' '+ANT(pa)+'!'),pa):sayL([pick(PRAISE),...q.praise.de],[pick(PRAISE_TR),...q.praise.tr]),wait(7000)]);
+  if(milestone&&id===qz.id){sfx.fanfare();rain();await sayL('Wow! '+stars+' Sterne!','Vay! '+stars+' yıldız!')}
   await wait(350);if(id===qz.id&&cur==='quiz')nextQ();
  }else{
   b.classList.add('wrong');sfx.bad();
-  const ok=await say(pick(RETRY));if(ok&&id===qz.id&&!qz.locked)ask();
+  const ok=await sayL(pick(RETRY),pick(RETRY_TR));if(ok&&id===qz.id&&!qz.locked)ask();
  }
 });
-function finish(){$('#earned').textContent='⭐'.repeat(qz.earned);overlay('done',true);sfx.fanfare();rain();say('Toll gemacht! Du hast '+qz.earned+' Sterne gesammelt!')}
+function finish(){$('#earned').textContent='⭐'.repeat(qz.earned);overlay('done',true);sfx.fanfare();rain();sayL('Toll gemacht! Du hast '+qz.earned+' Sterne gesammelt!','Harika! '+qz.earned+' yıldız topladın!')}
 $('#dAgain').addEventListener('click',()=>{overlay('done',false);sfx.swoosh();openQuiz(qz.cat,qz.mode)});
 $('#dHome').addEventListener('click',goHome);
 
@@ -814,12 +853,17 @@ const GLYPH={
  Y:[L(26,10,50,50),S(L(74,10,50,50),L(50,50,50,90))],
  Z:[S(L(26,10,74,10),L(74,10,26,90),L(26,90,74,90))]
 };
-const TRACE={num:['1','2','3','4','5','6','7','8','9','0'],abc:ABC.map(x=>x[0])};
+const sq=(g,y0,y1)=>g.map(st=>st.map(([x,y])=>[x,y0+(y-10)*(y1-y0)/80]));
+const CED=x=>S(L(x,82,x+3,89),L(x+3,89,x-5,96));
+Object.assign(GLYPH,{'Ç':[...sq(GLYPH.C,8,80),CED(52)],'Ş':[...sq(GLYPH.S,8,80),CED(50)],'Ğ':[...sq(GLYPH.G,22,92),A(50,7,11,7,180,0)],
+ 'İ':[...sq(GLYPH.I,22,92),L(50,6,50,11)],'Ö':[...sq(GLYPH.O,22,92),L(40,6,40,11),L(60,6,60,11)],'Ü':[...sq(GLYPH.U,22,92),L(38,6,38,11),L(62,6,62,11)]});
+const TRACE={num:['1','2','3','4','5','6','7','8','9','0'],get abc(){return ALPHA().map(x=>x[0])}};
 const tr={cat:'num',i:0,s:0,p:0,active:false,done:false,id:0};
 const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-function trName(){const ch=TRACE[tr.cat][tr.i];if(tr.cat==='num')return 'die '+NUMW[+ch];return 'das '+ABC.find(x=>x[0]===ch)[1]}
-function openTrace(cat){enterSub();tr.cat=cat;tr.i=0;$('#trTitle').textContent=cat==='num'?'Zahlen spuren':'Buchstaben spuren';show('trace');paintStars();startTrace()}
-function startTrace(){tr.s=0;tr.p=0;tr.active=false;tr.done=false;tr.id++;$('#tcard').classList.remove('won');drawTrace();say('Fahr '+trName()+' mit dem Finger nach!')}
+function trName(){const ch=TRACE[tr.cat][tr.i];if(tr.cat==='num')return 'die '+NUMW[+ch];const e=ABC.find(x=>x[0]===ch);return 'das '+(e?e[1]:ch)}
+function trNameTR(){const ch=TRACE[tr.cat][tr.i];if(tr.cat==='num')return NUMTR[+ch];const e=ABC_TR.find(x=>x[0]===ch);return (e?e[1]:TRN[ch])+' harfi'}
+function openTrace(cat){enterSub();tr.cat=cat;tr.i=0;$('#trTitle').textContent=cat==='num'?dualT('Zahlen spuren','Rakam çiz'):dualT('Buchstaben spuren','Harf çiz');show('trace');paintStars();startTrace()}
+function startTrace(){tr.s=0;tr.p=0;tr.active=false;tr.done=false;tr.id++;$('#tcard').classList.remove('won');drawTrace();sayL('Fahr '+trName()+' mit dem Finger nach!',capTR(trNameTR().replace(/ harfi$/,' harfini'))+(tr.cat==='num'?' rakamını':'')+' parmağınla çiz!')}
 function drawTrace(){
  const g=GLYPH[TRACE[tr.cat][tr.i]],col=tr.cat==='num'?'#FF7A2F':'#3D7BFF';
  let h=g.map(st=>`<polyline points="${pts(st)}" fill="none" stroke="#ECE8F5" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
@@ -849,7 +893,7 @@ function strokeDone(){
  tr.done=true;drawTrace();const id=tr.id;
  sfx.good();burstAt($('#tcard'),70);anim($('#tcard'),'won');
  stars++;store.set('stars',stars);paintStars(true);
- say('Super! Das ist '+trName()+'!').then(()=>wait(700)).then(()=>{if(id===tr.id&&cur==='trace')moveTrace(1)});
+ sayL('Super! Das ist '+trName()+'!','Süper! Bu '+trNameTR()+'!').then(()=>wait(700)).then(()=>{if(id===tr.id&&cur==='trace')moveTrace(1)});
 }
 $('#tcard').addEventListener('pointerdown',e=>{
  if(tr.done)return;e.preventDefault();const [x,y]=tPoint(e),st=GLYPH[TRACE[tr.cat][tr.i]][tr.s],[sx,sy]=st[tr.p];
@@ -865,23 +909,23 @@ $('#tAgain').addEventListener('click',()=>{sfx.tap();startTrace()});
 
 /* ---------- Blasen platzen ---------- */
 /* Zielfarbe: Nur Blasen dieser Farbe dürfen platzen. Tipp auf das Farbschild schaltet auf „Alle Farben“ (für die Kleinsten). */
-const BCOL=[{n:'Rot',v:'#E8333A',adj:'roten'},{n:'Blau',v:'#2F6BFF',adj:'blauen'},{n:'Gelb',v:'#FFD21F',adj:'gelben'},{n:'Grün',v:'#2DBE5B',adj:'grünen'},
- {n:'Orange',v:'#FF8A1F',adj:'orangen'},{n:'Lila',v:'#9B4DFF',adj:'lila'},{n:'Rosa',v:'#FF8FC8',adj:'rosa'}];
+const BCOL=[{n:'Rot',v:'#E8333A',adj:'roten',tr:'kırmızı'},{n:'Blau',v:'#2F6BFF',adj:'blauen',tr:'mavi'},{n:'Gelb',v:'#FFD21F',adj:'gelben',tr:'sarı'},{n:'Grün',v:'#2DBE5B',adj:'grünen',tr:'yeşil'},
+ {n:'Orange',v:'#FF8A1F',adj:'orangen',tr:'turuncu'},{n:'Lila',v:'#9B4DFF',adj:'lila',tr:'mor'},{n:'Rosa',v:'#FF8FC8',adj:'rosa',tr:'pembe'}];
 const bb={on:false,list:[],raf:0,last:0,spawnT:0,popped:0,hits:0,target:0,free:store.get('bubFree',false),lastNo:0};
 const bColors=()=>settings.level===1?4:settings.level===2?5:7;
 function paintTarget(){
  const c=BCOL[bb.target],t=$('#bTarget');
- t.innerHTML=bb.free?'🌈 <b>Alle</b>':`<i style="background:${c.v}"></i><b>Nur ${c.n}</b>`;
+ t.innerHTML=bb.free?'🌈 <b>'+dualT('Alle','Hepsi')+'</b>':`<i style="background:${c.v}"></i><b>${LANG()==='de'?'Nur '+c.n:LANG()==='tr'?'Sadece '+c.tr:c.n+' · '+c.tr}</b>`;
 }
 function newTarget(first){
  let n;do{n=rand(0,bColors()-1)}while(!first&&n===bb.target&&bColors()>1);bb.target=n;bb.hits=0;paintTarget();
- if(!bb.free){anim($('#bTarget'),'jmp');say(first?'Platz nur die '+BCOL[n].adj+' Blasen!':'Jetzt nur die '+BCOL[n].adj+' Blasen!')}
+ if(!bb.free){anim($('#bTarget'),'jmp');sayL(first?'Platz nur die '+BCOL[n].adj+' Blasen!':'Jetzt nur die '+BCOL[n].adj+' Blasen!',first?'Sadece '+BCOL[n].tr+' baloncukları patlat!':'Şimdi sadece '+BCOL[n].tr+' baloncuklar!')}
 }
 function openBubbles(){enterSub();theme('bub');show('bubbles');paintStars();bb.popped=0;$('#popN').textContent=0;$('#pond').innerHTML='';bb.list=[];bb.on=true;bb.last=performance.now();bb.spawnT=0;
- newTarget(true);if(bb.free)say('Bring die Blasen zum Platzen!');cancelAnimationFrame(bb.raf);bb.raf=requestAnimationFrame(bLoop)}
+ newTarget(true);if(bb.free)sayL('Bring die Blasen zum Platzen!','Baloncukları patlat!');cancelAnimationFrame(bb.raf);bb.raf=requestAnimationFrame(bLoop)}
 function stopBubbles(){bb.on=false;cancelAnimationFrame(bb.raf)}
 $('#bTarget').addEventListener('click',()=>{bb.free=!bb.free;store.set('bubFree',bb.free);sfx.tap();paintTarget();
- if(bb.free)say('Alle Blasen dürfen platzen!');else{say('Platz nur die '+BCOL[bb.target].adj+' Blasen!')}});
+ if(bb.free)sayL('Alle Blasen dürfen platzen!','Bütün baloncuklar patlayabilir!');else{sayL('Platz nur die '+BCOL[bb.target].adj+' Blasen!','Sadece '+BCOL[bb.target].tr+' baloncukları patlat!')}});
 function spawnBubble(){
  const pond=$('#pond'),W=pond.clientWidth,H=pond.clientHeight,size=Math.round(Math.min(W,H)*(.2+Math.random()*.14)),el=document.createElement('div');
  const hasAni=Math.random()<.3,a=hasAni?ANI[rand(0,17)]:null;
@@ -906,7 +950,7 @@ $('#pond').addEventListener('pointerdown',e=>{
  const b=bb.list.find(x=>x.el===el);if(!b)return;
  if(!bb.free&&b.ci!==bb.target){
   anim(el,'nope');tone(300,.15,'sine',0,.1,240);buzz([40,40,40]);
-  const now=performance.now();if(now-bb.lastNo>2500){bb.lastNo=now;say('Das ist '+BCOL[b.ci].n.toLowerCase()+'. Nur die '+BCOL[bb.target].adj+'!')}
+  const now=performance.now();if(now-bb.lastNo>2500){bb.lastNo=now;sayL('Das ist '+BCOL[b.ci].n.toLowerCase()+'. Nur die '+BCOL[bb.target].adj+'!','Bu '+BCOL[b.ci].tr+'. Sadece '+BCOL[bb.target].tr+' olanlar!')}
   return}
  b.gone=true;bb.list=bb.list.filter(x=>x!==b);
  el.classList.add('popped');setTimeout(()=>el.remove(),260);
@@ -914,12 +958,12 @@ $('#pond').addEventListener('pointerdown',e=>{
  burst(e.clientX,e.clientY,16);
  bb.popped++;bb.hits++;$('#popN').textContent=bb.popped;
  if(bb.free){
-  if(b.a)say(cap(b.a.a)+' '+b.a.n+'!');
-  if(bb.popped%15===0){stars++;store.set('stars',stars);paintStars(true);sfx.fanfare();rain();say('Toll! '+bb.popped+' Blasen! Ein Stern für dich!')}
+  if(b.a)sayL(cap(b.a.a)+' '+b.a.n+'!',ANT(b.a)+'!');
+  if(bb.popped%15===0){stars++;store.set('stars',stars);paintStars(true);sfx.fanfare();rain();sayL('Toll! '+bb.popped+' Blasen! Ein Stern für dich!','Harika! '+bb.popped+' baloncuk! Sana bir yıldız!')}
   return}
  if(bb.hits>=10){stars++;store.set('stars',stars);paintStars(true);sfx.fanfare();rain();
-  say('Super! Ein Stern für dich!').then(ok=>{if(ok&&cur==='bubbles')newTarget(false)});bb.hits=0;return}
- if(b.a)say(cap(b.a.a)+' '+b.a.n+'!');
+  sayL('Super! Ein Stern für dich!','Süper! Sana bir yıldız!').then(ok=>{if(ok&&cur==='bubbles')newTarget(false)});bb.hits=0;return}
+ if(b.a)sayL(cap(b.a.a)+' '+b.a.n+'!',ANT(b.a)+'!');
 });
 
 /* ---------- Eltern-Bereich ---------- */
@@ -931,7 +975,8 @@ function paintSettings(){
  $('#sVoice').checked=settings.voice;$('#sSfx').checked=settings.sfx;$('#sVib').checked=settings.vib;$('#sRate').value=settings.rate;
  $('#rateLbl').textContent=settings.rate<.8?'langsam':settings.rate>1.05?'schnell':'normal';
  $$('#sLevel button').forEach(b=>b.classList.toggle('on',+b.dataset.l===settings.level));
- $('#voiceInfo').textContent=!TTS?'Dieser Browser hat keine Sprachausgabe. Bitte Chrome verwenden.':voice?'Stimme: '+voice.name:'Keine deutsche Stimme gefunden. Android: Einstellungen → Sprachausgabe → „Sprachausgabe von Google“ und Deutsch installieren.';
+ $$('#sLang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG()));
+ $('#voiceInfo').textContent=(!TTS?'Dieser Browser hat keine Sprachausgabe. Bitte Chrome verwenden.':'Deutsche Stimme: '+(voices.de?voices.de.name:'nicht gefunden')+(LANG()!=='de'?' · Türkische Stimme: '+(voices.tr?voices.tr.name:'nicht gefunden. Android: Einstellungen → Allgemeine Verwaltung → Sprachausgabe → bevorzugte Engine (Google) → Sprachdaten installieren → Türkisch'):''));
 }
 function paintSnd(){$('#sndList').innerHTML=ANI.map((a,i)=>`<div class="snd"><span class="e">${a.e}</span><span><b>${a.n}</b><small>${customSnd[a.n]?'✅ eigene Aufnahme':'eingebautes Geräusch'}</small></span><button data-play="${i}" aria-label="Anhören">▶</button><button class="up" data-up="${i}">Datei</button>${customSnd[a.n]?`<button data-del="${i}" aria-label="Eigene Aufnahme entfernen">✖</button>`:'<span></span>'}</div>`).join('')}
 let sndTarget=null;
@@ -945,14 +990,15 @@ $('#sVoice').addEventListener('change',e=>{settings.voice=e.target.checked;if(!s
 $('#sSfx').addEventListener('change',e=>{settings.sfx=e.target.checked;saveSet()});
 $('#sVib').addEventListener('change',e=>{settings.vib=e.target.checked;saveSet();buzz(40)});
 $('#sRate').addEventListener('input',e=>{settings.rate=+e.target.value;saveSet();paintSettings()});
+$('#sLang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;settings.lang=b.dataset.lang;saveSet();applyLang();paintSettings();sfx.tap()});
 $('#sLevel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;settings.level=+b.dataset.l;saveSet();paintSettings()});
-$('#sTest').addEventListener('click',()=>say('Hallo! Ich bin deine Lern-Stimme.'));
+$('#sTest').addEventListener('click',()=>sayL('Hallo! Ich bin deine Lern-Stimme.','Merhaba! Ben senin öğrenme sesinim.'));
 $('#sFull').addEventListener('click',()=>{try{const d=document.documentElement;document.fullscreenElement?document.exitFullscreen():d.requestFullscreen&&d.requestFullscreen().catch(()=>{})}catch(e){}});
 $('#sReset').addEventListener('click',()=>{stars=0;store.set('stars',0);paintStars(true);sfx.tap()});
 $('#sClose').addEventListener('click',()=>overlay('settings',false));
 
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
-paintStars();
+paintStars();applyLang();
 /* Offline-Fähigkeit (nur auf GitHub Pages / eigener Adresse aktiv) */
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
