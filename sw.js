@@ -1,6 +1,6 @@
 // Kleine Entdecker – Offline-Speicher
 // Bei jeder Änderung an der App die Versionsnummer erhöhen, damit Handys die neue Version laden.
-const CACHE = 'kleine-entdecker-v15';
+const CACHE = 'kleine-entdecker-v16';
 const FILES = [
   './',
   './index.html',
@@ -18,6 +18,10 @@ const FILES = [
   './natur.pdf',
   './meer.pdf',
   './spielzeug.pdf',
+  './prinzessin.pdf',
+  './dinos.pdf',
+  './hunde.pdf',
+  './mandalas.pdf',
   './sounds/hund.mp3',
   './sounds/katze.mp3',
   './sounds/kuh.mp3',
