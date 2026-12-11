@@ -19,7 +19,7 @@
    PICTURE: große Karten mit Zahl / Buchstabe / Tier, die beim Tippen hüpfen und sprechen
    COLOUR and TYPE: Sonnengelb-Grund, Orange (Zahlen), Blau (Buchstaben), Grün (Tiere); Baloo 2
    LAYOUT: ein Bildschirm pro Schritt, riesige Tasten, Daumenzone unten */
-:root{color-scheme:light;--bg1:#FFE9A8;--bg2:#FFD0DF;--ink:#2D2A4A;--num:#FF7A2F;--abc:#3D7BFF;--ani:#21B36A;--col:#FF4FA0;--shp:#8C5CFF;--bub:#14A9C4;--mal:#F0675B;--gold:#FFC531;--c:var(--num);--sh:0 8px 0 rgba(45,42,74,.13),0 16px 28px rgba(45,42,74,.12)}
+:root{color-scheme:light;--bg1:#FFE9A8;--bg2:#FFD0DF;--ink:#2D2A4A;--num:#FF7A2F;--abc:#3D7BFF;--ani:#21B36A;--col:#FF4FA0;--shp:#8C5CFF;--bub:#14A9C4;--mal:#F0675B;--mem:#F09A00;--gold:#FFC531;--c:var(--num);--sh:0 8px 0 rgba(45,42,74,.13),0 16px 28px rgba(45,42,74,.12)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation;overscroll-behavior:none}
 body{font:600 18px/1.3 "Baloo 2",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;color:var(--ink);
@@ -55,7 +55,7 @@ h1{margin:6px 0 18px;font-size:clamp(44px,13vmin,84px);line-height:.95;font-weig
 .tile::before{content:"";position:absolute;width:60%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.14);top:-25%;right:-15%}
 .ti{font-size:clamp(36px,10vmin,78px);font-weight:800;letter-spacing:.06em;text-shadow:0 5px 0 rgba(0,0,0,.14);line-height:1.05}
 .tl{font-size:clamp(24px,6.5vmin,38px);font-weight:800}
-.t-num{--tc:var(--num);--td:#c95514}.t-abc{--tc:var(--abc);--td:#2556c4}.t-ani{--tc:var(--ani);--td:#13804a}.t-col{--tc:var(--col);--td:#c42a73}.t-shp{--tc:var(--shp);--td:#5f37c9}.t-bub{--tc:var(--bub);--td:#0d7f94}.t-mal{--tc:var(--mal);--td:#c94a3f}
+.t-num{--tc:var(--num);--td:#c95514}.t-abc{--tc:var(--abc);--td:#2556c4}.t-ani{--tc:var(--ani);--td:#13804a}.t-col{--tc:var(--col);--td:#c42a73}.t-shp{--tc:var(--shp);--td:#5f37c9}.t-bub{--tc:var(--bub);--td:#0d7f94}.t-mal{--tc:var(--mal);--td:#c94a3f}.t-mem{--tc:var(--mem);--td:#b87400}
 .parent{font-size:13px;opacity:.55;text-align:center;margin-top:6px}
 .gear::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:6px solid var(--num);clip-path:inset(0 100% 0 0);transition:clip-path 0s}
 .gear.holding::after{clip-path:inset(0 0 0 0);transition:clip-path 1.3s linear}
@@ -204,6 +204,24 @@ input[type=range]{width:100%;accent-color:var(--abc);height:36px}
 @media(max-width:420px){#bubbles .pcount{font-size:17px;padding:6px 10px}#bubbles .tchip i{width:22px;height:22px}#bubbles .bar{gap:6px}#bubbles .stars{font-size:20px;padding:6px 12px}}
 .mbtn.trace{grid-column:1/-1;flex-direction:row;justify-content:center;gap:12px;background:var(--ani);box-shadow:0 8px 0 #13804a;padding:10px}
 .mbtn.trace span{font-size:clamp(40px,11vmin,56px)}
+/* Memory */
+.memtop{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none}
+.memchip{flex:none;min-height:48px;padding:0 14px;border-radius:24px;background:#fff;font-weight:800;box-shadow:var(--sh);white-space:nowrap;font-size:16px}
+.memchip.on{background:var(--mem);color:#fff}
+.memchip.new{background:var(--ani);color:#fff}
+#memGrid{flex:1;display:grid;justify-content:center;align-content:center;gap:10px;min-height:0;padding:8px 0}
+.mcard{perspective:800px;container-type:size;animation:pop .4s backwards;padding:0}
+.mc-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mcard.flip .mc-in{transform:rotateY(180deg)}
+.mc-back,.mc-front{position:absolute;inset:0;border-radius:18px;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--sh)}
+.mc-back{background:repeating-linear-gradient(45deg,var(--mem) 0 12px,#FFB938 12px 24px);color:#fff;font-size:42cqmin;text-shadow:0 3px 0 rgba(0,0,0,.15)}
+.mc-front{background:#fff;transform:rotateY(180deg)}
+.mc-front svg{width:80%;height:80%}
+.mc-emoji{font-size:60cqmin;line-height:1}
+.mc-num{font-size:52cqmin;font-weight:800;line-height:.9;color:var(--mem)}
+.mc-dots{font-size:9cqmin;letter-spacing:.06em;color:var(--mem);max-width:80%;text-align:center;line-height:1.1}
+.mcard.match .mc-front{box-shadow:0 0 0 5px var(--gold),var(--sh);animation:jump .6s}
+.memstat{font-size:22px;font-weight:800;background:#fff;border-radius:30px;padding:6px 14px;box-shadow:var(--sh);white-space:nowrap}
 /* Ausmalbilder */
 .tile:last-child:nth-child(odd){grid-column:1/-1}
 .malbar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 0 4px}
@@ -257,6 +275,7 @@ input[type=range]{width:100%;accent-color:var(--abc);height:36px}
   <button class="tile t-shp" data-cat="shp"><span class="ti"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#fff"/></svg><svg viewBox="0 0 100 100"><polygon points="50,8 94,90 6,90" fill="#fff"/></svg><svg viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="8" fill="#fff"/></svg></span><span class="tl" data-de="Formen" data-tr="Şekiller">Formen</span></button>
   <button class="tile t-bub" data-cat="bub"><span class="ti">🫧</span><span class="tl" data-de="Blasen" data-tr="Baloncuklar">Blasen</span></button>
   <button class="tile t-mal" data-cat="mal"><span class="ti">🖍️</span><span class="tl" data-de="Ausmalbilder" data-tr="Boyama">Ausmalbilder</span></button>
+  <button class="tile t-mem" data-cat="mem"><span class="ti">🃏</span><span class="tl" data-de="Memory" data-tr="Hafıza oyunu">Memory</span></button>
  </div>
  <div class="parent" data-de="Eltern: Zahnrad 1 Sekunde gedrückt halten" data-tr="Ebeveyn: Çarkı 1 saniye basılı tut">Eltern: Zahnrad 1 Sekunde gedrückt halten</div>
 </section>
@@ -298,6 +317,16 @@ input[type=range]{width:100%;accent-color:var(--abc);height:36px}
   <div class="stars">⭐ <span class="starN">0</span></div>
  </header>
  <div class="pond" id="pond"></div>
+</section>
+
+<section id="mem" class="screen">
+ <header class="bar">
+  <button class="round" data-home aria-label="Zurück">🏠</button>
+  <div class="memstat">🃏 <span id="memStat">0/0</span></div>
+  <div class="stars">⭐ <span class="starN">0</span></div>
+ </header>
+ <div class="memtop" id="memTop"></div>
+ <div id="memGrid"></div>
 </section>
 
 <section id="mal" class="screen">
@@ -467,7 +496,7 @@ function svgShape(k,col,face){
  const f=face?'<circle cx="40" cy="48" r="6.5" fill="#fff" stroke="#2D2A4A" stroke-width="1.5"/><circle cx="60" cy="48" r="6.5" fill="#fff" stroke="#2D2A4A" stroke-width="1.5"/><circle cx="41" cy="49" r="3.2" fill="#2D2A4A"/><circle cx="61" cy="49" r="3.2" fill="#2D2A4A"/><path d="M42 61q8 7 16 0" fill="none" stroke="#2D2A4A" stroke-width="3.5" stroke-linecap="round"/>':'';
  return '<svg class="shape" viewBox="0 0 100 100" aria-hidden="true"><g fill="'+col+'" stroke="'+stroke+'" stroke-width="6" stroke-linejoin="round">'+SHP[k]+'</g>'+f+'</svg>';
 }
-const CATS={num:{tr:'Sayılar',t:'Zahlen',c:'var(--num)',len:10},abc:{tr:'Harfler',t:'Buchstaben',c:'var(--abc)',get len(){return ALPHA().length}},ani:{tr:'Hayvanlar',t:'Tiere',c:'var(--ani)',len:ANI.length},mal:{tr:'Boyama',t:'Ausmalbilder',c:'var(--mal)',len:0},bub:{tr:'Baloncuklar',t:'Blasen',c:'var(--bub)',len:0},col:{tr:'Renkler',t:'Farben',c:'var(--col)',len:COLORS.length},shp:{tr:'Şekiller',t:'Formen',c:'var(--shp)',len:SHAPES.length}};
+const CATS={num:{tr:'Sayılar',t:'Zahlen',c:'var(--num)',len:10},abc:{tr:'Harfler',t:'Buchstaben',c:'var(--abc)',get len(){return ALPHA().length}},ani:{tr:'Hayvanlar',t:'Tiere',c:'var(--ani)',len:ANI.length},mem:{tr:'Hafıza oyunu',t:'Memory',c:'var(--mem)',len:0},mal:{tr:'Boyama',t:'Ausmalbilder',c:'var(--mal)',len:0},bub:{tr:'Baloncuklar',t:'Blasen',c:'var(--bub)',len:0},col:{tr:'Renkler',t:'Farben',c:'var(--col)',len:COLORS.length},shp:{tr:'Şekiller',t:'Formen',c:'var(--shp)',len:SHAPES.length}};
 const PRAISE=['Super!','Toll!','Klasse!','Prima!','Spitze!','Richtig!','Juhu!','Sehr gut!'];
 const PRAISE_TR=['Süper!','Harika!','Aferin!','Bravo!','Çok güzel!','Doğru!'];
 const RETRY_TR=['Hmm, tekrar dene!','Bir daha dene!','Neredeyse! Tekrar dene!'];
@@ -656,18 +685,18 @@ let cur='start';
 function show(id){$$('.screen').forEach(s=>s.classList.toggle('active',s.id===id));cur=id}
 function theme(cat){document.documentElement.style.setProperty('--c',CATS[cat].c)}
 function overlay(id,on){$('#'+id).classList.toggle('show',on)}
-function doHome(){hush();qz.id++;stopBubbles();overlay('malView',false);['mode','done'].forEach(o=>overlay(o,false));show('home');sfx.swoosh()}
+function doHome(){hush();qz.id++;mem.id++;stopBubbles();overlay('malView',false);['mode','done'].forEach(o=>overlay(o,false));show('home');sfx.swoosh()}
 /* Zurück-Taste am Handy: führt zum Startmenü statt die App zu schließen */
 function enterSub(){try{if(!(history.state&&history.state.sub))history.pushState({sub:1},'')}catch(e){}}
 function goHome(){try{if(history.state&&history.state.sub){history.back();return}}catch(e){}doHome()}
-addEventListener('popstate',()=>{if(['explore','quiz','trace','bubbles','mal'].includes(cur))doHome();else{overlay('mode',false);overlay('settings',false)}});
+addEventListener('popstate',()=>{if(['explore','quiz','trace','bubbles','mal','mem'].includes(cur))doHome();else{overlay('mode',false);overlay('settings',false)}});
 $$('[data-home]').forEach(b=>b.addEventListener('click',goHome));
 function anim(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
 
 $('#go').addEventListener('click',()=>{actx();sfx.hello();show('home');paintStars();sayL('Hallo! Was möchtest du heute lernen?','Merhaba! Bugün ne öğrenmek istersin?')});
 
 let modeCat='num';
-$$('.tile').forEach(t=>t.addEventListener('click',()=>{if(t.dataset.cat==='bub'){sfx.pop();openBubbles();return}if(t.dataset.cat==='mal'){sfx.pop();openMal();return}modeCat=t.dataset.cat;theme(modeCat);sfx.pop();$('#mTitle').textContent=dualT(CATS[modeCat].t,CATS[modeCat].tr);$('#mMath').hidden=modeCat!=='num';$('#mTrace').hidden=!['num','abc'].includes(modeCat);overlay('mode',true);sayL(CATS[modeCat].t+'!',CATS[modeCat].tr+'!')}));
+$$('.tile').forEach(t=>t.addEventListener('click',()=>{if(t.dataset.cat==='bub'){sfx.pop();openBubbles();return}if(t.dataset.cat==='mal'){sfx.pop();openMal();return}if(t.dataset.cat==='mem'){sfx.pop();openMem();return}modeCat=t.dataset.cat;theme(modeCat);sfx.pop();$('#mTitle').textContent=dualT(CATS[modeCat].t,CATS[modeCat].tr);$('#mMath').hidden=modeCat!=='num';$('#mTrace').hidden=!['num','abc'].includes(modeCat);overlay('mode',true);sayL(CATS[modeCat].t+'!',CATS[modeCat].tr+'!')}));
 $('#mClose').addEventListener('click',()=>{overlay('mode',false);sfx.tap()});
 $('#mode').addEventListener('click',e=>{if(e.target.id==='mode')overlay('mode',false)});
 $$('.mbtn').forEach(b=>b.addEventListener('click',()=>{overlay('mode',false);sfx.swoosh();const m=b.dataset.m;if(m==='trace'){openTrace(modeCat);return}m==='explore'?openExplore(modeCat):openQuiz(modeCat,m==='math'?'math':'quiz')}));
@@ -1036,6 +1065,56 @@ $('#mvSave').addEventListener('click',()=>{
 });
 $('#mvPrint').addEventListener('click',()=>{const m=MAL[malCur];$('#printArea').innerHTML=`<h1>${LANG()==='tr'?m[2]:m[1]}</h1>${malSVG(malCur,3.2)}`;try{window.print()}catch(e){}});
 $('#malAll').addEventListener('click',()=>{sfx.tap();buzz(15)});
+
+/* ---------- Memory ---------- */
+const mem={theme:'ani',cards:[],open:[],lock:false,pairs:0,np:0,id:0};
+const MEM_THEMES=[['ani','🐶','Tiere','Hayvanlar'],['shp','🔷','Formen','Şekiller'],['col','🎨','Farben','Renkler'],['num','🔢','Zahlen','Sayılar']];
+function memItems(){
+ const L=settings.level;
+ if(mem.theme==='ani')return ANI.slice(0,L===3?ANI.length:18).map(a=>({k:a.n,face:`<span class="mc-emoji">${a.e}</span>`,de:cap(a.a)+' '+a.n,tr:ANT(a),a:a.quiet?null:a}));
+ if(mem.theme==='shp')return SHAPES.map((S,i)=>({k:S.k,face:svgShape(S.k,SHC[i],true),de:cap(S.a)+' '+S.n,tr:capTR(SHP_TR[S.k][0])}));
+ if(mem.theme==='col')return COLORS.map(C=>({k:C.n,face:svgShape('klecks',C.v,true),de:C.n,tr:capTR(COL_TR[C.n][0])}));
+ return Array.from({length:10},(_,i)=>i+1).map(n=>({k:n,face:`<span class="mc-num">${n}</span><span class="mc-dots">${'●'.repeat(n)}</span>`,de:NUMW[n],tr:capTR(NUMTR[n])}));
+}
+function paintMemTop(){
+ $('#memTop').innerHTML=MEM_THEMES.map(t=>`<button class="memchip${t[0]===mem.theme?' on':''}" data-th="${t[0]}">${t[1]} ${dualT(t[2],t[3])}</button>`).join('')+`<button class="memchip new" data-th="new">🔁 ${dualT('Neues Spiel','Yeni oyun')}</button>`;
+}
+function memLayout(){
+ const g=$('#memGrid'),n=mem.cards.length,W=g.clientWidth,H=g.clientHeight-16,gap=10;let best=null;
+ for(let cols=2;cols<=6;cols++){const rows=Math.ceil(n/cols),sz=Math.min((W-gap*(cols-1))/cols,(H-gap*(rows-1))/rows),sc=sz*(n%cols?0.82:1);if(!best||sc>best.sc)best={cols,sz,sc}}
+ const sz=Math.max(50,Math.floor(Math.min(best.sz,190)));g.style.gridTemplateColumns=`repeat(${best.cols},${sz}px)`;g.style.gridAutoRows=sz+'px';
+}
+addEventListener('resize',()=>{if(cur==='mem')memLayout()});
+function memStat(){$('#memStat').textContent=mem.pairs+'/'+mem.np}
+function memNew(){
+ mem.id++;const np=[3,6,8][settings.level-1],items=shuffle(memItems()).slice(0,np);
+ mem.cards=shuffle(items.concat(items).map(x=>Object.assign({},x)));mem.open=[];mem.lock=false;mem.pairs=0;mem.np=np;
+ $('#memGrid').innerHTML=mem.cards.map((c,i)=>`<button class="mcard" data-i="${i}" style="animation-delay:${i*40}ms" aria-label="Karte"><div class="mc-in"><div class="mc-back">★</div><div class="mc-front">${c.face}</div></div></button>`).join('');
+ memLayout();memStat();
+}
+function openMem(){enterSub();theme('mem');show('mem');paintStars();paintMemTop();requestAnimationFrame(()=>{memNew();sayL('Finde die Paare! Dreh zwei Karten um.','Eşleri bul! İki kart çevir.')})}
+$('#memTop').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;sfx.tap();if(b.dataset.th!=='new')mem.theme=b.dataset.th;paintMemTop();memNew()});
+$('#memGrid').addEventListener('click',e=>{
+ const b=e.target.closest('.mcard');if(!b||mem.lock)return;const i=+b.dataset.i,c=mem.cards[i];if(c.done||mem.open.includes(i))return;
+ b.classList.add('flip');sfx.tap();mem.open.push(i);
+ if(mem.open.length<2){sayL(c.de,c.tr);return}
+ const [x,y]=mem.open,cx=mem.cards[x],cy=mem.cards[y],id=mem.id;mem.lock=true;
+ if(cx.k===cy.k){
+  cx.done=cy.done=true;mem.pairs++;memStat();
+  setTimeout(()=>{if(id!==mem.id)return;const els=[x,y].map(k=>document.querySelector(`#memGrid .mcard[data-i="${k}"]`));els.forEach(el=>el.classList.add('match'));sfx.good();burstAt(els[1],40);mem.open=[];mem.lock=false;
+   if(mem.pairs===mem.np){memWin(id);return}
+   if(cx.a)sayThenAnimal(SP(pick(PRAISE)+' '+cx.de+'!',pick(PRAISE_TR)+' '+cx.tr+'!'),cx.a);else sayL(pick(PRAISE)+' '+cx.de+'!',pick(PRAISE_TR)+' '+cx.tr+'!');
+  },450);
+ }else{
+  sayL(c.de,c.tr);
+  setTimeout(()=>{if(id!==mem.id)return;[x,y].forEach(k=>{const el=document.querySelector(`#memGrid .mcard[data-i="${k}"]`);if(el)el.classList.remove('flip')});mem.open=[];mem.lock=false;tone(330,.15,'sine',0,.08,260)},1400);
+ }
+});
+async function memWin(id){
+ const add=settings.level===3?2:1;stars+=add;store.set('stars',stars);paintStars(true);sfx.fanfare();rain();
+ await sayL('Super! Du hast alle Paare gefunden!','Süper! Bütün eşleri buldun!');
+ if(id===mem.id&&cur==='mem'){const n=document.querySelector('.memchip.new');if(n)anim(n,'jmp')}
+}
 
 /* ---------- Eltern-Bereich ---------- */
 const gear=$('#gear');let gt=null;
